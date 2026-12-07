@@ -510,9 +510,9 @@ async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const
 })();
 
 // 배경음악 on/off (브라우저 정책상 인트로를 누르면 재생 시작, 자동으로 넘어가면 버튼으로 켜기)
-const bgm=$("#bgm"),bgmBtn=$("#bgmBtn");let bgmOn=false,userOff=false;bgm.src=CFG.bgm;
+const bgm=$("#bgm"),bgmBtn=$("#bgmBtn");let bgmOn=false,userOff=false;bgm.src=CFG.bgm;bgm.volume=0.6;
 function bgmUI(){bgmBtn.classList.toggle("on",bgmOn);bgmBtn.setAttribute("aria-pressed",bgmOn);bgmBtn.setAttribute("aria-label",bgmOn?"배경음악 끄기":"배경음악 켜기")}
-function playBgm(manual,retry){try{const r=bgm.play();(r&&r.then?r:Promise.resolve()).then(()=>{bgmOn=true;bgmUI()}).catch(err=>{bgmOn=false;bgmUI();
+function playBgm(manual,retry){if(!manual&&userOff)return;try{const r=bgm.play();(r&&r.then?r:Promise.resolve()).then(()=>{bgmOn=true;bgmUI()}).catch(err=>{bgmOn=false;bgmUI();
   /* 내장 음악(data:)이 안 열리는 브라우저를 위해 Blob 주소로 바꿔 한 번 더 시도 */
   if(!retry&&/^data:/.test(CFG.bgm)){fetch(CFG.bgm).then(x=>x.blob()).then(bl=>{bgm.src=URL.createObjectURL(bl);bgm.load();playBgm(manual,true)}).catch(()=>{if(manual)toast("재생 오류: "+(err&&err.name||"?"))});return}
   if(manual)toast("재생 오류: "+(err&&err.name||"?")+(bgm.error?" / 코드 "+bgm.error.code:""))})}catch(e){}}
