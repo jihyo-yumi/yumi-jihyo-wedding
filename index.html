@@ -606,7 +606,15 @@ addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==
 // 지도 버튼 + 카카오맵
 const MQ=encodeURIComponent("더테라리움춘천");
 $("#mNaver").href="https://map.naver.com/p/search/"+MQ;
-$("#mTmap").href="tmap://search?name="+MQ;
+$("#mTmap").href="https://tmap.life";
+$("#mTmap").addEventListener("click",e=>{e.preventDefault();
+  const q=encodeURIComponent("더테라리움 춘천"),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua);
+  if(!ios&&!and){window.open("https://map.kakao.com/link/search/"+MQ,"_blank");toast("티맵은 휴대폰에서 열려요");return}
+  const store=ios?"https://apps.apple.com/kr/app/id431589174":"https://play.google.com/store/apps/details?id=com.skt.tmap.ku";
+  let left=false;const t=setTimeout(()=>{if(!left&&!document.hidden)location.href=store},1800);
+  const gone=()=>{left=true;clearTimeout(t)};document.addEventListener("visibilitychange",()=>{if(document.hidden)gone()},{once:true});addEventListener("pagehide",gone,{once:true});
+  location.href=and?"intent://search?name="+q+"#Intent;scheme=tmap;package=com.skt.tmap.ku;S.browser_fallback_url="+encodeURIComponent(store)+";end":"tmap://search?name="+q;
+});
 $("#mNavi").href="https://map.kakao.com/link/search/"+MQ;
 document.querySelectorAll("[data-map]").forEach(a=>a.href="https://map.naver.com/p/search/"+encodeURIComponent(a.dataset.map));
 if(CFG.kakaoKey&&$("#kmap")){const s=document.createElement("script");s.src="https://dapi.kakao.com/v2/maps/sdk.js?appkey="+CFG.kakaoKey+"&libraries=services&autoload=false";
