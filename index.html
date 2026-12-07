@@ -626,8 +626,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if
 // 공유
 $("#linkBtn").onclick=()=>copy(location.href);
 $("#kakaoBtn").onclick=async()=>{
-  if(CFG.kakaoKey&&window.Kakao){if(!Kakao.isInitialized())Kakao.init(CFG.kakaoKey);
-    Kakao.Share.sendDefault({objectType:"feed",content:{title:"이지효♥강유미 결혼합니다!",description:"2027년 2월 20일 오후 2시 20분\n더테라리움 춘천 10층 리움홀",imageUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg?v=2",imageWidth:1000,imageHeight:800,link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},buttons:[{title:"모바일청첩장",link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},{title:"미니게임",link:{mobileWebUrl:"https://jihyo-yumi.github.io/wedding-stack/",webUrl:"https://jihyo-yumi.github.io/wedding-stack/"}}]});return}
+  if(CFG.kakaoKey&&window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(CFG.kakaoKey);
+    Kakao.Share.sendDefault({objectType:"feed",content:{title:"이지효♥강유미 결혼합니다!",description:"2027년 2월 20일 오후 2시 20분\n더테라리움 춘천 10층 리움홀",imageUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg?v=2",imageWidth:1000,imageHeight:800,link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},buttons:[{title:"모바일청첩장",link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},{title:"미니게임",link:{mobileWebUrl:"https://jihyo-yumi.github.io/wedding-stack/",webUrl:"https://jihyo-yumi.github.io/wedding-stack/"}}]});return}catch(err){toast("카카오 공유 오류: "+(err&&err.message||err));return}}
+  if(CFG.kakaoKey&&!window.Kakao){toast("카카오 공유를 불러오는 중입니다. 잠시 후 다시 눌러주세요");return}
   if(navigator.share){try{await navigator.share({title:document.title,url:location.href})}catch(e){}}else{copy(location.href)}
 };
 if(CFG.kakaoKey){const s=document.createElement("script");s.src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";document.head.appendChild(s)}
