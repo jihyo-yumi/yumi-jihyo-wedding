@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#13182e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이지효 · 강유미 결혼합니다</title>
-<meta property="og:image" content="https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg">
-<meta property="og:title" content="이지효 · 강유미 결혼합니다">
-<meta property="og:description" content="2027년 2월 20일 토요일 오후 2시 20분, 더테라리움 춘천 리움홀">
+<meta property="og:image" content="https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg?v=2">
+<meta property="og:title" content="이지효♥강유미 결혼합니다!">
+<meta property="og:description" content="2027년 2월 20일 오후 2시 20분">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Sans+KR:wght@400;700&family=Jost:wght@400&family=Corinthia:wght@400&family=Italiana&family=Jeju+Myeongjo&family=Bodoni+Moda:opsz,wght@6..96,400&family=Instrument+Serif&family=Courier+Prime&family=Playfair+Display:wght@400&family=Mrs+Saint+Delafield&family=DotGothic16&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopubworld@1.0/batang.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
@@ -627,7 +627,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if
 $("#linkBtn").onclick=()=>copy(location.href);
 $("#kakaoBtn").onclick=async()=>{
   if(CFG.kakaoKey&&window.Kakao){if(!Kakao.isInitialized())Kakao.init(CFG.kakaoKey);
-    Kakao.Share.sendDefault({objectType:"feed",content:{title:"이지효 · 강유미 결혼합니다",description:"2027년 2월 20일 토요일 오후 2시 20분, "+VENUE+" 리움홀",imageUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg",link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},buttons:[{title:"청첩장 보기",link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},{title:"위치 보기",link:{mobileWebUrl:"https://map.kakao.com/link/search/"+MQ,webUrl:"https://map.kakao.com/link/search/"+MQ}}]});return}
+    Kakao.Share.sendDefault({objectType:"feed",content:{title:"이지효♥강유미 결혼합니다!",description:"2027년 2월 20일 오후 2시 20분",imageUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/images/share-card.jpg?v=2",imageWidth:1000,imageHeight:800,link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},buttons:[{title:"모바일청첩장",link:{mobileWebUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/",webUrl:"https://jihyo-yumi.github.io/yumi-jihyo-wedding/"}},{title:"위치보기",link:{mobileWebUrl:"https://map.kakao.com/link/search/"+MQ,webUrl:"https://map.kakao.com/link/search/"+MQ}}]});return}
   if(navigator.share){try{await navigator.share({title:document.title,url:location.href})}catch(e){}}else{copy(location.href)}
 };
 if(CFG.kakaoKey){const s=document.createElement("script");s.src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";document.head.appendChild(s)}
