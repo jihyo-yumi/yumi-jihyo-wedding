@@ -1,1 +1,1 @@
-window.GALLERY=[];
+window.GALLERY=[{"t": "t01.webp", "f": "g01.webp"}, {"t": "t02.webp", "f": "g02.webp"}, {"t": "t03.webp", "f": "g03.webp"}];
