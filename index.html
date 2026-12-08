@@ -96,7 +96,7 @@ footer{background:transparent;color:var(--brown);text-align:center;padding:36px 
 .arr{width:48px;height:48px;border:1.5px solid var(--brown);border-radius:50%;background:transparent;color:var(--brown);font-size:1.4rem;line-height:1;cursor:pointer}
 .arr:disabled{opacity:.3;cursor:default}
 .arr:focus-visible,#lb button:focus-visible{outline:3px solid var(--brown2);outline-offset:2px}
-#lb{position:fixed;inset:0;z-index:60;background:rgba(15,9,5,.95);display:none;align-items:center;justify-content:center;touch-action:none}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(15,9,5,.95);display:none;align-items:center;justify-content:center;touch-action:none}
 #lb img{touch-action:none;-webkit-touch-callout:none}
 #lb.on{display:flex}
 #lb img{max-width:100%;max-height:84vh;object-fit:contain;user-select:none;-webkit-user-drag:none}
@@ -468,7 +468,7 @@ main a.mgbtn:not(#x){color:#161628!important}
 <audio id="bgm" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="images/gallery/gallery.js"></script>
+<script src="images/gallery/gallery.js?v=3"></script>
 <script>
 /* ===== 여기만 고치면 됩니다 ===== */
 const CFG = {
