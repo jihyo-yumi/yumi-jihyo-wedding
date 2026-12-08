@@ -1,1 +1,1 @@
-window.GALLERY=[{"t": "t01.webp", "f": "g01.webp"}, {"t": "t02.webp", "f": "g02.webp"}, {"t": "t03.webp", "f": "g03.webp"}, {"t": "t04.webp", "f": "g04.webp"}, {"t": "t05.webp", "f": "g05.webp"}, {"t": "t06.webp", "f": "g06.webp"}];
+window.GALLERY=[{"t": "t01.jpg", "f": "g01.jpg"}, {"t": "t02.jpg", "f": "g02.jpg"}, {"t": "t03.jpg", "f": "g03.jpg"}, {"t": "t04.jpg", "f": "g04.jpg"}, {"t": "t05.jpg", "f": "g05.jpg"}, {"t": "t06.jpg", "f": "g06.jpg"}];
