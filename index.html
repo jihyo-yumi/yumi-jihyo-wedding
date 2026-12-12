@@ -472,7 +472,7 @@ main a.mgbtn:not(#x){color:#161628!important}
 <audio id="bgm" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="images/gallery/gallery.js?v=6"></script>
+<script src="images/gallery/gallery.js?v=7"></script>
 <script>
 /* ===== 여기만 고치면 됩니다 ===== */
 const CFG = {
@@ -562,7 +562,7 @@ if(CFG.greeting)$("#greeting").innerHTML=CFG.greeting.split(/\n\n/).map(p=>"<p>"
 const G=window.GALLERY||[],GD="images/gallery/",track=$("#gtrack");
 const items=G.length?G:Array(30).fill(null);let gp=0,li=0;
 const GL=G.filter(m=>!m.nz);
-const groups=[];for(let s=0;s<items.length;){const sz=s<9?3:4;groups.push([s,sz,sz===4]);s+=sz}const pages=groups.length;
+const groups=[];for(let s=0;s<items.length;){const sz=3;groups.push([s,sz,false]);s+=sz}const pages=groups.length;
 for(let p=0;p<pages;p++){const d=document.createElement("div");d.className="gpage"+(groups[p][2]?" row":"");
   for(let k=0;k<groups[p][1];k++){const n=groups[p][0]+k,m=items[n];
     if(!m){d.insertAdjacentHTML("beforeend",'<div class="ph">사진 '+(n+1)+'<br>[입력 필요]</div>');continue}
