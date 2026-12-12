@@ -87,7 +87,8 @@ footer{background:transparent;color:var(--brown);text-align:center;padding:36px 
 #toast.show{opacity:1}
 /* gallery */
 .gview{overflow:hidden;touch-action:pan-y}
-.gtrack{display:flex;transition:transform .45s ease}
+.gtrack{display:flex;gap:6px;transition:transform .45s ease}
+.gpage>.nzc{overflow:hidden;cursor:default}
 .gpage{flex:0 0 100%;display:grid;gap:8px;align-content:start}
 .gpage>*{aspect-ratio:16/10;width:100%;border-radius:2px;display:block;background:var(--paper2)}
 .gpage>.ph{display:flex}
@@ -470,7 +471,7 @@ main a.mgbtn:not(#x){color:#161628!important}
 <audio id="bgm" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="images/gallery/gallery.js?v=5"></script>
+<script src="images/gallery/gallery.js?v=6"></script>
 <script>
 /* ===== 여기만 고치면 됩니다 ===== */
 const CFG = {
@@ -559,21 +560,23 @@ if(CFG.greeting)$("#greeting").innerHTML=CFG.greeting.split(/\n\n/).map(p=>"<p>"
 // 갤러리: 한 페이지 3장(세로), 화살표·스와이프, 라이트박스
 const G=window.GALLERY||[],GD="images/gallery/",track=$("#gtrack");
 const items=G.length?G:Array(30).fill(null);let gp=0,li=0;
-const groups=[];for(let s=0;s<items.length;){const sz=s<9?3:2;groups.push([s,Math.min(sz,items.length-s),sz===2]);s+=sz}const pages=groups.length;
+const GL=G.filter(m=>!m.nz);
+const groups=[];for(let s=0;s<items.length;){const sz=s<9?3:4;groups.push([s,sz,sz===4]);s+=sz}const pages=groups.length;
 for(let p=0;p<pages;p++){const d=document.createElement("div");d.className="gpage"+(groups[p][2]?" row":"");
-  items.slice(groups[p][0],groups[p][0]+groups[p][1]).forEach((m,k)=>{const n=groups[p][0]+k;
-    if(!m){d.insertAdjacentHTML("beforeend",'<div class="ph">사진 '+(n+1)+'<br>[입력 필요]</div>');return}
-    const b=document.createElement("button"),i=new Image();b.type="button";b.setAttribute("aria-label","사진 "+(n+1)+" 크게 보기");
-    i.src=GD+m.t;i.alt="웨딩 사진 "+(n+1);i.loading="lazy";b.appendChild(i);b.onclick=()=>openLb(n);d.appendChild(b)});
+  for(let k=0;k<groups[p][1];k++){const n=groups[p][0]+k,m=items[n];
+    if(!m){d.insertAdjacentHTML("beforeend",'<div class="ph">사진 '+(n+1)+'<br>[입력 필요]</div>');continue}
+    const i=new Image();i.src=GD+m.t;i.alt="웨딩 사진 "+(n+1);i.loading="lazy";
+    if(m.nz){const c=document.createElement("div");c.className="nzc";c.appendChild(i);d.appendChild(c);continue}
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","사진 "+(n+1)+" 크게 보기");b.appendChild(i);b.onclick=()=>openLb(GL.indexOf(m));d.appendChild(b)}
   track.appendChild(d)}
 const gd=$("#gdots");for(let i=0;i<pages;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(i+1)+"번째 페이지");b.onclick=()=>goG(i);gd.appendChild(b)}
-function goG(n){gp=Math.max(0,Math.min(pages-1,n));gd.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===gp));track.style.transform="translateX(-"+gp*100+"%)";$("#gPrev").disabled=gp===0;$("#gNext").disabled=gp===pages-1;$("#gCount").textContent=(gp+1)+" / "+pages}
+function goG(n){gp=Math.max(0,Math.min(pages-1,n));gd.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===gp));track.style.transform="translateX(calc(-"+gp*100+"% - "+gp*6+"px))";$("#gPrev").disabled=gp===0;$("#gNext").disabled=gp===pages-1;$("#gCount").textContent=(gp+1)+" / "+pages}
 $("#gPrev").onclick=()=>goG(gp-1);$("#gNext").onclick=()=>goG(gp+1);goG(0);
 function swipe(el,fn){let x=0,y=0;el.addEventListener("touchstart",e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
   el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)},{passive:true})}
 swipe($("#gview"),d=>goG(gp+d));
 const lb=$("#lb");["gesturestart","gesturechange","gestureend"].forEach(ev=>lb.addEventListener(ev,e=>e.preventDefault()));lb.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});lb.addEventListener("dblclick",e=>e.preventDefault());
-function showLb(n){li=(n+G.length)%G.length;$("#lbImg").src=GD+G[li].f;$("#lbImg").alt="웨딩 사진 "+(li+1);$("#lbCount").textContent=(li+1)+" / "+G.length;goG(Math.floor(li/3))}
+function showLb(n){li=(n+GL.length)%GL.length;$("#lbImg").src=GD+GL[li].f;$("#lbImg").alt="웨딩 사진 "+(li+1);$("#lbCount").textContent=(li+1)+" / "+GL.length;goG(Math.floor(li/3))}
 function openLb(n){lb.classList.add("on");document.body.classList.add("lock");showLb(n);$("#lbClose").focus()}
 function closeLb(){lb.classList.remove("on");document.body.classList.remove("lock")}
 $("#lbPrev").onclick=()=>showLb(li-1);$("#lbNext").onclick=()=>showLb(li+1);$("#lbClose").onclick=closeLb;
