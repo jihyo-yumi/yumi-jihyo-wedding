@@ -46,6 +46,8 @@ p+p{margin-top:1em}
 #gPrev{left:2%}#gNext{right:2%}
 .gwrap .gpage{grid-template-columns:minmax(0,1fr);min-width:0}
 .gwrap .gpage>*{aspect-ratio:3/2;box-sizing:border-box;min-width:0}
+.gwrap .gpage.row{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+.gwrap .gpage.row>*{aspect-ratio:3/4}
 /* calendar */
 /* venue */
 .venue{font-size:1.05rem;font-weight:700}
@@ -468,7 +470,7 @@ main a.mgbtn:not(#x){color:#161628!important}
 <audio id="bgm" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="images/gallery/gallery.js?v=4"></script>
+<script src="images/gallery/gallery.js?v=5"></script>
 <script>
 /* ===== 여기만 고치면 됩니다 ===== */
 const CFG = {
@@ -556,9 +558,10 @@ setPhoto("#coverPhoto",CFG.coverPhoto);setPhoto("#groomPhoto",CFG.groomPhoto);se
 if(CFG.greeting)$("#greeting").innerHTML=CFG.greeting.split(/\n\n/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
 // 갤러리: 한 페이지 3장(세로), 화살표·스와이프, 라이트박스
 const G=window.GALLERY||[],GD="images/gallery/",track=$("#gtrack");
-const items=G.length?G:Array(30).fill(null),pages=Math.ceil(items.length/3);let gp=0,li=0;
-for(let p=0;p<pages;p++){const d=document.createElement("div");d.className="gpage";
-  items.slice(p*3,p*3+3).forEach((m,k)=>{const n=p*3+k;
+const items=G.length?G:Array(30).fill(null);let gp=0,li=0;
+const groups=[];for(let s=0;s<items.length;){const sz=s<9?3:2;groups.push([s,Math.min(sz,items.length-s),sz===2]);s+=sz}const pages=groups.length;
+for(let p=0;p<pages;p++){const d=document.createElement("div");d.className="gpage"+(groups[p][2]?" row":"");
+  items.slice(groups[p][0],groups[p][0]+groups[p][1]).forEach((m,k)=>{const n=groups[p][0]+k;
     if(!m){d.insertAdjacentHTML("beforeend",'<div class="ph">사진 '+(n+1)+'<br>[입력 필요]</div>');return}
     const b=document.createElement("button"),i=new Image();b.type="button";b.setAttribute("aria-label","사진 "+(n+1)+" 크게 보기");
     i.src=GD+m.t;i.alt="웨딩 사진 "+(n+1);i.loading="lazy";b.appendChild(i);b.onclick=()=>openLb(n);d.appendChild(b)});
