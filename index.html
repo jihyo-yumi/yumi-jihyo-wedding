@@ -472,7 +472,7 @@ main a.mgbtn:not(#x){color:#161628!important}
 <audio id="bgm" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="images/gallery/gallery.js?v=16"></script>
+<script src="images/gallery/gallery.js?v=17"></script>
 <script>
 /* ===== 여기만 고치면 됩니다 ===== */
 const CFG = {
@@ -580,6 +580,12 @@ const lb=$("#lb");["gesturestart","gesturechange","gestureend"].forEach(ev=>lb.a
 function showLb(n){li=(n+GL.length)%GL.length;$("#lbImg").src=GD+GL[li].f;$("#lbImg").alt="웨딩 사진 "+(li+1);$("#lbCount").textContent=(li+1)+" / "+GL.length;goG(Math.floor(G.indexOf(GL[li])/3))}
 function openLb(n){lb.classList.add("on");document.body.classList.add("lock");showLb(n);$("#lbClose").focus()}
 function closeLb(){lb.classList.remove("on");document.body.classList.remove("lock")}
+/* 갤러리 자동 넘김: 사용자가 만지지 않고 4초가 지나면 다음 페이지(마지막 다음엔 처음으로) */
+(()=>{let last=Date.now(),vis=false;const gv=$("#gview");
+["pointerdown","touchstart","keydown"].forEach(e=>{gv.addEventListener(e,()=>{last=Date.now()},{passive:true});$("#gdots").addEventListener(e,()=>{last=Date.now()},{passive:true})});
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(gv);else vis=true;
+setInterval(()=>{if(document.hidden||!vis||lb.classList.contains("on"))return;if(Date.now()-last<4000)return;last=Date.now();goG(gp>=pages-1?0:gp+1)},1000)})();
+
 $("#lbPrev").onclick=()=>showLb(li-1);$("#lbNext").onclick=()=>showLb(li+1);$("#lbClose").onclick=closeLb;
 lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});swipe(lb,d=>showLb(li+d));
 addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")showLb(li-1);if(e.key==="ArrowRight")showLb(li+1)});
